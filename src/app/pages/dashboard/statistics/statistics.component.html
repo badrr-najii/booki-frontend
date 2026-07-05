@@ -1,0 +1,116 @@
+<!-- src/app/pages/dashboard/statistics/statistics.component.html -->
+<div class="statistics-container">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2>📊 Statistiques</h2>
+      <p class="subtitle">Analysez l'activité de votre salon</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/dashboard" class="btn btn-secondary">← Retour</a>
+      <button class="btn btn-primary" (click)="loadStatistics()">🔄 Rafraîchir</button>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Chargement des statistiques...</div>
+
+  <!-- Statistiques -->
+  <div *ngIf="!loading && !error">
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">📅</div>
+        <div class="kpi-content">
+          <span class="kpi-value">{{ totalBookings }}</span>
+          <span class="kpi-label">Total réservations</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">✅</div>
+        <div class="kpi-content">
+          <span class="kpi-value">{{ confirmedBookings }}</span>
+          <span class="kpi-label">Confirmées</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⏳</div>
+        <div class="kpi-content">
+          <span class="kpi-value">{{ pendingBookings }}</span>
+          <span class="kpi-label">En attente</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-content">
+          <span class="kpi-value">{{ totalRevenue }} DH</span>
+          <span class="kpi-label">Chiffre d'affaires</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Taux -->
+    <div class="rates-grid">
+      <div class="rate-card">
+        <div class="rate-circle" [style.background]="'conic-gradient(#22c55e ' + getBookingRate() + '%, #e5e7eb ' + getBookingRate() + '%)'">
+          <span class="rate-value">{{ getBookingRate() }}%</span>
+        </div>
+        <span class="rate-label">Taux de confirmation</span>
+      </div>
+      <div class="rate-card">
+        <div class="rate-circle" [style.background]="'conic-gradient(#3b82f6 ' + getCompletionRate() + '%, #e5e7eb ' + getCompletionRate() + '%)'">
+          <span class="rate-value">{{ getCompletionRate() }}%</span>
+        </div>
+        <span class="rate-label">Taux de réalisation</span>
+      </div>
+      <div class="rate-card">
+        <div class="rate-circle" [style.background]="'conic-gradient(#ef4444 ' + getCancellationRate() + '%, #e5e7eb ' + getCancellationRate() + '%)'">
+          <span class="rate-value">{{ getCancellationRate() }}%</span>
+        </div>
+        <span class="rate-label">Taux d'annulation</span>
+      </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="charts-grid">
+      <!-- Réservations par jour -->
+      <div class="chart-card">
+        <h3>📊 Réservations par jour</h3>
+        <div class="chart-container">
+          <canvas baseChart
+                  [data]="bookingsChartData"
+                  [options]="bookingsChartOptions"
+                  [type]="bookingsChartType">
+          </canvas>
+        </div>
+      </div>
+
+      <!-- Répartition par statut -->
+      <div class="chart-card">
+        <h3>📈 Répartition par statut</h3>
+        <div class="chart-container pie-chart">
+          <canvas baseChart
+                  [data]="statusChartData"
+                  [options]="statusChartOptions"
+                  [type]="statusChartType">
+          </canvas>
+        </div>
+      </div>
+
+      <!-- Chiffre d'affaires par mois -->
+      <div class="chart-card full-width">
+        <h3>💰 Chiffre d'affaires par mois</h3>
+        <div class="chart-container">
+          <canvas baseChart
+                  [data]="revenueChartData"
+                  [options]="revenueChartOptions"
+                  [type]="revenueChartType">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<!-- src/app/pages/dashboard/employee-management/employee-management.component.html -->
+<div class="employee-management">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2>👤 Gestion des employés</h2>
+      <p class="subtitle">Gérez les coiffeurs et employés de votre salon</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/dashboard" class="btn btn-secondary">← Retour</a>
+      <button class="btn btn-primary" (click)="openCreateForm()">➕ Nouvel employé</button>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <!-- Formulaire -->
+  <div *ngIf="showForm" class="form-container">
+    <div class="form-card">
+      <h3>{{ editMode ? '✏️ Modifier l\'employé' : '➕ Nouvel employé' }}</h3>
+      
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Nom complet *</label>
+          <input type="text" [(ngModel)]="formData.fullName" placeholder="Ex: Mohamed El Amrani">
+        </div>
+        
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" [(ngModel)]="formData.phoneNumber" placeholder="Ex: 0612345678">
+        </div>
+        
+        <div class="form-group">
+          <label>Spécialité</label>
+          <input type="text" [(ngModel)]="formData.specialty" placeholder="Ex: Barbier Senior">
+        </div>
+        
+        <div class="form-group full-width">
+          <label>
+            <input type="checkbox" [(ngModel)]="formData.isActive">
+            Employé actif
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-secondary" (click)="closeForm()">Annuler</button>
+        <button class="btn btn-primary" (click)="submitForm()" [disabled]="loading">
+          {{ loading ? 'Enregistrement...' : (editMode ? 'Mettre à jour' : 'Créer') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des employés -->
+  <div *ngIf="!loading && employees.length === 0" class="empty">
+    <p>Aucun employé pour ce salon</p>
+    <button class="btn btn-primary" (click)="openCreateForm()">➕ Ajouter un employé</button>
+  </div>
+
+  <div *ngIf="!loading && employees.length > 0" class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Téléphone</th>
+          <th>Spécialité</th>
+          <th>Réservations</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of employees">
+          <td><strong>{{ employee.fullName }}</strong></td>
+          <td>{{ employee.phoneNumber || '-' }}</td>
+          <td>{{ employee.specialty || '-' }}</td>
+          <td>{{ employee.bookingsCount || 0 }}</td>
+          <td>
+            <span class="status-badge" [class.active]="employee.isActive">
+              {{ employee.isActive ? '✅ Actif' : '❌ Inactif' }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-edit" (click)="openEditForm(employee)">✏️</button>
+              <button class="btn-toggle" (click)="toggleActive(employee)">
+                {{ employee.isActive ? '🔴 Désactiver' : '🟢 Activer' }}
+              </button>
+              <button class="btn-delete" (click)="deleteEmployee(employee.id)">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

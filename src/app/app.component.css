@@ -1,0 +1,5 @@
+/* src/app/app.component.css */
+/* Ajouter pour que la navbar soit bien visible */
+main {
+  min-height: 70vh;
+}

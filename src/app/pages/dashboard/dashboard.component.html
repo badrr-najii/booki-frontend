@@ -1,0 +1,73 @@
+<!-- src/app/pages/dashboard/dashboard.component.html -->
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <!-- ✅ Afficher le nom complet -->
+      <h1>👋 Bonjour {{ userName }}</h1>
+      <p>{{ userEmail }}</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/dashboard/statistics" class="btn btn-primary">📊 Statistiques</a>
+      <a routerLink="/salon/create" class="btn btn-secondary">➕ Créer un salon</a>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Chargement de vos salons...</div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading && salons.length === 0" class="empty-state">
+    <div class="empty-icon">🏪</div>
+    <h2>Vous n'avez pas encore de salon</h2>
+    <p>Créez votre premier salon pour commencer à gérer vos réservations</p>
+    <a routerLink="/salon/create" class="btn btn-primary">➕ Créer un salon</a>
+  </div>
+
+  <!-- Salons -->
+  <div *ngIf="!loading && salons.length > 0" class="salons-grid">
+    <div *ngFor="let salon of salons" class="salon-card">
+      <div class="salon-card-header">
+        <h3>{{ salon.name }}</h3>
+        <span class="status" [class.active]="salon.isActive">
+          {{ salon.isActive ? '✅ Actif' : '❌ Inactif' }}
+        </span>
+      </div>
+      <p class="salon-address">📍 {{ salon.address }}, {{ salon.city }}</p>
+      <p class="salon-phone">📞 {{ salon.phoneNumber }}</p>
+
+      <div class="salon-stats">
+        <div class="stat">
+          <span class="stat-number">{{ getTotalBookings(salon) }}</span>
+          <span class="stat-label">Réservations</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">{{ getTotalServices(salon) }}</span>
+          <span class="stat-label">Services</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">{{ getTotalEmployees(salon) }}</span>
+          <span class="stat-label">Employés</span>
+        </div>
+      </div>
+
+      <div class="salon-actions">
+        <a [routerLink]="['/dashboard/salon', salon.id, 'bookings']" class="btn btn-sm btn-primary">
+          📅 Réservations
+        </a>
+        <a [routerLink]="['/dashboard/salon', salon.id, 'services']" class="btn btn-sm btn-secondary">
+          💇 Services
+        </a>
+        <a [routerLink]="['/dashboard/salon', salon.id, 'employees']" class="btn btn-sm btn-secondary">
+          👤 Employés
+        </a>
+        <a [routerLink]="['/dashboard/salon', salon.id, 'hours']" class="btn btn-sm btn-secondary">
+          🕐 Horaires
+        </a>
+        <a [routerLink]="['/salon', salon.id]" class="btn btn-sm btn-outline">
+          👁️ Voir
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

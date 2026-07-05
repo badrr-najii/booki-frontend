@@ -1,0 +1,27 @@
+<!-- src/app/pages/confirm-email/confirm-email.component.html -->
+<div class="confirm-email-container">
+  <div class="confirm-card">
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center">
+      <div class="spinner"></div>
+      <p>Confirmation de votre email en cours...</p>
+    </div>
+
+    <!-- Success -->
+    <div *ngIf="!loading && success" class="text-center success">
+      <div class="icon">✅</div>
+      <h2>Email confirmé !</h2>
+      <p>Votre adresse email a été confirmée avec succès.</p>
+      <p class="redirect">Vous allez être redirigé vers la page de connexion...</p>
+      <a routerLink="/login" class="btn btn-primary">Se connecter</a>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="!loading && error" class="text-center error">
+      <div class="icon">❌</div>
+      <h2>Erreur de confirmation</h2>
+      <p>{{ error }}</p>
+      <a routerLink="/login" class="btn btn-primary">Retour à la connexion</a>
+    </div>
+  </div>
+</div>

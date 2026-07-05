@@ -1,0 +1,501 @@
+/* src/app/pages/home/home.component.css */
+
+/* ===== CONTAINER ===== */
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+  position: relative;
+  min-height: 85vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -20px -20px 60px -20px;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1400&q=80') center/cover no-repeat;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  z-index: 1;
+}
+
+.hero-content {
+  text-align: center;
+  color: white;
+  padding: 40px;
+  max-width: 800px;
+  z-index: 2;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #f97316;
+  color: white;
+  padding: 12px 32px;           /* ✅ Augmenté de 8px/24px → 12px/32px */
+  border-radius: 30px;
+  font-size: 20px;              /* ✅ Augmenté de 14px → 20px */
+  font-weight: 800;             /* ✅ Plus gras */
+  letter-spacing: 4px;          /* ✅ Espacement augmenté de 3px → 4px */
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.5);
+}
+
+.hero-content h1 {
+  font-size: 72px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.hero-content h1 span {
+  color: #f97316;
+}
+
+.hero-content p {
+  font-size: 20px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== BOUTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #f97316;
+  color: white;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+.btn-primary:hover {
+  background: #ea580c;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(249, 115, 22, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline:hover {
+  background: white;
+  color: #0f172a;
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: #1f2937;
+  border: 2px solid #1f2937;
+}
+
+.btn-outline-dark:hover {
+  background: #1f2937;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.btn-lg {
+  padding: 16px 48px;
+  font-size: 18px;
+}
+
+/* ===== SECTION À PROPOS ===== */
+.about-section {
+  padding: 60px 20px;
+  background: white;
+  border-radius: 24px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-content h2 {
+  font-size: 36px;
+  color: #0f172a;
+  margin-bottom: 16px;
+  position: relative;
+  display: inline-block;
+}
+
+/* ✅ Ligne pour "Bienvenue sur Booki.ma" - FIXE (sans animation) */
+.about-content h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  border-radius: 4px;
+}
+
+.about-content p {
+  font-size: 18px;
+  color: #475569;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 20px auto 30px;
+}
+
+.about-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.about-stats .stat {
+  text-align: center;
+}
+
+.about-stats .stat-number {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  color: #f97316;
+}
+
+.about-stats .stat-label {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ===== SALONS SECTION ===== */
+.salons-section {
+  padding: 20px 0 40px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.salons-section h2 {
+  font-size: 34px;
+  color: #0f172a;
+  font-weight: 700;
+  display: inline-block;
+  position: relative;
+}
+
+/* ✅ Ligne pour "Découvrez nos salons" - AVEC ANIMATION au survol */
+.salons-section h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin: 8px auto 0;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.salons-section h2:hover::after {
+  width: 70px;
+}
+
+.section-subtitle {
+  color: #64748b;
+  font-size: 16px;
+  margin-top: 12px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* ===== SALONS GRID ===== */
+.salons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.salon-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: all 0.3s;
+  border: 1px solid #f1f5f9;
+}
+
+.salon-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+}
+
+/* ===== SALON IMAGE ===== */
+.salon-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.salon-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.salon-card:hover .salon-image img {
+  transform: scale(1.05);
+}
+
+.salon-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fbbf24;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.salon-status {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* ===== SALON INFO ===== */
+.salon-info {
+  padding: 20px;
+}
+
+.salon-info h3 {
+  font-size: 20px;
+  color: #0f172a;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.salon-info .salon-city {
+  color: #f97316;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.salon-info .salon-address {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.salon-info .salon-phone {
+  color: #475569;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.salon-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.salon-reviews {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.salon-info .btn {
+  padding: 8px 20px;
+  font-size: 14px;
+  border-radius: 30px;
+}
+
+/* ===== LOADING & ERROR ===== */
+.loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: #64748b;
+}
+
+.spinner {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #f97316;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #ef4444;
+  background: #fee2e2;
+  border-radius: 12px;
+}
+
+.text-center {
+  text-align: center;
+  color: #64748b;
+  padding: 40px;
+}
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  margin: 60px 0 40px;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 32px;
+  color: #0f172a;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+/* ✅ Ligne pour "Vous êtes propriétaire d'un salon ?" - FIXE (sans animation) */
+.cta-content h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  border-radius: 10px;
+}
+
+.cta-content p {
+  font-size: 18px;
+  color: #475569;
+  margin-bottom: 30px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 70vh;
+    margin: -20px -20px 40px -20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 42px;
+  }
+  
+  .hero-content p {
+    font-size: 16px;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .about-stats {
+    gap: 30px;
+  }
+  
+  .about-content h2 {
+    font-size: 28px;
+  }
+  
+  .salons-section h2 {
+    font-size: 28px;
+  }
+  
+  .salons-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .salon-footer {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  
+  .cta-content h2 {
+    font-size: 24px;
+  }
+  
+  .btn-lg {
+    padding: 12px 30px;
+    font-size: 16px;
+  }
+}

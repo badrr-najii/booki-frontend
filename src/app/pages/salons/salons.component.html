@@ -1,0 +1,69 @@
+<!-- src/app/pages/salons/salons.component.html -->
+<div class="salons-page">
+  <!-- Header -->
+  <div class="page-header">
+    <!-- ✅ Remplacer 📍 par 💈 -->
+    <h1>💇 Tous les salons</h1>
+    <p>Découvrez les meilleurs salons de coiffure près de chez vous</p>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-section">
+    <div class="filters-container">
+      <div class="search-box">
+        <input 
+          type="text" 
+          placeholder="Rechercher un salon..." 
+          (input)="onSearch($event)"
+          [value]="searchQuery">
+      </div>
+      
+      <div class="filter-group">
+        <select (change)="onCityChange($event.target.value)" [value]="selectedCity">
+          <option value="">Toutes les villes</option>
+          <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+        </select>
+        
+        <button class="btn-reset" (click)="resetFilters()">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <span class="spinner"></span>
+    Chargement des salons...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Results -->
+  <div *ngIf="!loading && !error" class="results">
+    <p class="results-count">{{ filteredSalons.length }} salon(s) trouvé(s)</p>
+    
+    <div class="salons-grid" *ngIf="filteredSalons.length > 0">
+      <div class="salon-card" *ngFor="let salon of filteredSalons">
+        <div class="salon-image">
+          <img [src]="getSalonImage(salon)" [alt]="salon.name" (error)="$event.target.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=300&fit=crop'">
+          <div class="salon-rating">⭐ {{ salon.rating || '4.5' }}</div>
+        </div>
+        <div class="salon-info">
+          <h3>{{ salon.name }}</h3>
+          <!-- ✅ Remplacer 📍 par 📌 ou garder 📍 -->
+          <p class="city">📍 {{ salon.city || 'Ville non spécifiée' }}</p>
+          <p class="address">{{ salon.address || 'Adresse non spécifiée' }}</p>
+          <p class="phone">📞 {{ salon.phoneNumber || 'Non renseigné' }}</p>
+          <a [routerLink]="['/salon', salon.id]" class="btn btn-primary">Voir le salon</a>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filteredSalons.length === 0" class="no-results">
+      <span class="no-results-icon">🔍</span>
+      <h3>Aucun salon trouvé</h3>
+      <p>Essayez de modifier vos critères de recherche</p>
+      <button class="btn btn-primary" (click)="resetFilters()">Voir tous les salons</button>
+    </div>
+  </div>
+</div>

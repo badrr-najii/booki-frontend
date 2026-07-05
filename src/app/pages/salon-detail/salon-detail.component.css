@@ -1,0 +1,195 @@
+/* src/app/pages/salon-detail/salon-detail.component.css */
+.salon-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+}
+
+.error {
+  color: #ef4444;
+}
+
+/* Header */
+.salon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  padding: 40px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.salon-info h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.salon-info p {
+  margin: 5px 0;
+  opacity: 0.9;
+}
+
+.salon-actions {
+  display: flex;
+  align-items: center;
+}
+
+.btn-large {
+  padding: 15px 30px;
+  font-size: 18px;
+  background: white;
+  color: #2563eb;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn-large:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+/* Sections */
+.section {
+  margin-bottom: 40px;
+}
+
+.section h2 {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #2563eb;
+  padding-bottom: 10px;
+}
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.service-card h3 {
+  color: #1f2937;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.service-card .price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.service-card .duration {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.service-card .description {
+  color: #4b5563;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.btn-sm {
+  padding: 8px 20px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+/* Employees */
+.employees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.employee-card {
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.employee-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.employee-avatar {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.employee-card h3 {
+  color: #1f2937;
+  font-size: 16px;
+}
+
+.employee-card .specialty {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.employee-card .phone {
+  color: #4b5563;
+  font-size: 13px;
+}
+
+/* Horaires */
+.hours-grid {
+  background: #f8fafc;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hour-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hour-item:last-child {
+  border-bottom: none;
+}
+
+.hour-item .day {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.hour-item .time {
+  color: #2563eb;
+}
+
+.hour-item .closed {
+  color: #ef4444;
+  font-weight: 500;
+}

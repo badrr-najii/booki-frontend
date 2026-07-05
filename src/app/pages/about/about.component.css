@@ -1,0 +1,143 @@
+/* src/app/pages/about/about.component.css */
+.about-page {
+  min-height: 70vh;
+  padding: 40px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== Titre ===== */
+.about-page h1 {
+  font-size: 36px;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.about-page h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  margin: 10px auto 0;
+  border-radius: 4px;
+}
+
+.about-page > .container > p {
+  text-align: center;
+  color: #475569;
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto 16px;
+  line-height: 1.8;
+}
+
+/* ===== Cartes informatives ===== */
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.value-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  border: 1px solid #f1f5f9;
+  transition: all 0.3s ease;
+  /* ✅ Pas de cursor: pointer car ce n'est pas un bouton */
+}
+
+/* ✅ Effet de survol - seul but visuel */
+.value-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  border-color: #f97316;
+}
+
+/* ✅ Ligne orange qui apparaît au survol */
+.value-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.value-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* ✅ Icône qui s'anime au survol */
+.value-icon {
+  font-size: 44px;
+  margin-bottom: 12px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.value-card:hover .value-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.value-card h3 {
+  font-size: 20px;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.value-card p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===== Lien retour ===== */
+.back-link {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.back-link a {
+  color: #f97316;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.back-link a:hover {
+  color: #ea580c;
+  text-decoration: underline;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .about-page h1 {
+    font-size: 28px;
+  }
+  
+  .about-values {
+    grid-template-columns: 1fr;
+  }
+  
+  .about-page > .container > p {
+    font-size: 16px;
+  }
+}

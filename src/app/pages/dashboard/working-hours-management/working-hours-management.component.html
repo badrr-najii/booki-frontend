@@ -1,0 +1,125 @@
+<!-- src/app/pages/dashboard/working-hours-management/working-hours-management.component.html -->
+<div class="working-hours-management">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2>🕐 Gestion des horaires</h2>
+      <p class="subtitle">Définissez les horaires d'ouverture de votre salon</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/dashboard" class="btn btn-secondary">← Retour</a>
+      <button class="btn btn-primary" (click)="openCreateForm()">➕ Ajouter des horaires</button>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <!-- Formulaire -->
+  <div *ngIf="showForm" class="form-container">
+    <div class="form-card">
+      <h3>{{ editMode ? '✏️ Modifier les horaires' : '➕ Nouveaux horaires' }}</h3>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Jour *</label>
+          <select [(ngModel)]="formData.day">
+            <option [value]="0">Dimanche</option>
+            <option [value]="1">Lundi</option>
+            <option [value]="2">Mardi</option>
+            <option [value]="3">Mercredi</option>
+            <option [value]="4">Jeudi</option>
+            <option [value]="5">Vendredi</option>
+            <option [value]="6">Samedi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Heure d'ouverture *</label>
+          <input type="time" [(ngModel)]="formData.openTime" [disabled]="formData.isClosed">
+        </div>
+
+        <div class="form-group">
+          <label>Heure de fermeture *</label>
+          <input type="time" [(ngModel)]="formData.closeTime" [disabled]="formData.isClosed">
+        </div>
+
+        <div class="form-group full-width">
+          <label>
+            <input type="checkbox" [(ngModel)]="formData.isClosed">
+            🚫 Jour fermé
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-secondary" (click)="closeForm()">Annuler</button>
+        <button class="btn btn-primary" (click)="submitForm()" [disabled]="loading">
+          {{ loading ? 'Enregistrement...' : (editMode ? 'Mettre à jour' : 'Créer') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des horaires -->
+  <div *ngIf="!loading && workingHours.length === 0" class="empty">
+    <p>Aucun horaire défini pour ce salon</p>
+    <button class="btn btn-primary" (click)="openCreateForm()">➕ Définir les horaires</button>
+  </div>
+
+  <div *ngIf="!loading && workingHours.length > 0" class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Jour</th>
+          <th>Ouverture</th>
+          <th>Fermeture</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let hours of workingHours" [class.closed]="hours.isClosed">
+          <td><strong>{{ getDayLabel(hours.day) }}</strong></td>
+          <td *ngIf="!hours.isClosed">{{ formatTime(hours.openTime) }}</td>
+          <td *ngIf="hours.isClosed" colspan="2">🚫 Fermé</td>
+          <td *ngIf="!hours.isClosed">{{ formatTime(hours.closeTime) }}</td>
+          <td>
+            <span class="status-badge" [class.closed]="hours.isClosed">
+              {{ hours.isClosed ? '🚫 Fermé' : '✅ Ouvert' }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-edit" (click)="openEditForm(hours)">✏️</button>
+              <button class="btn-toggle" (click)="toggleClosed(hours)">
+                {{ hours.isClosed ? '🟢 Ouvrir' : '🔴 Fermer' }}
+              </button>
+              <button class="btn-delete" (click)="deleteWorkingHours(hours.id)">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Jours manquants (optionnel) -->
+  <div *ngIf="!loading && workingHours.length > 0" class="summary">
+    <h3>📊 Résumé des horaires</h3>
+    <div class="summary-grid">
+      <div *ngFor="let day of days" class="summary-item">
+        <span class="day-label">{{ day.label }}</span>
+        <span class="day-status" [class]="getDayStatus(day.value)">
+          {{ getDayStatus(day.value) === 'open' ? '✅' :
+          getDayStatus(day.value) === 'closed' ? '🚫' : '⚠️' }}
+        </span>
+      </div>
+    </div>
+    <p *ngIf="workingHours.length < 7" class="missing-days">
+      ⚠️ Il manque des jours : {{ 7 - workingHours.length }} jour(s)
+    </p>
+  </div>
+</div>

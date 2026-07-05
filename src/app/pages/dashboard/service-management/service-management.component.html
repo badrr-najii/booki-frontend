@@ -1,0 +1,106 @@
+<!-- src/app/pages/dashboard/service-management/service-management.component.html -->
+<div class="service-management">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2>💇 Gestion des services</h2>
+      <p class="subtitle">Gérez les services proposés par votre salon</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/dashboard" class="btn btn-secondary">← Retour</a>
+      <button class="btn btn-primary" (click)="openCreateForm()">➕ Nouveau service</button>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert error">{{ error }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <!-- Formulaire -->
+  <div *ngIf="showForm" class="form-container">
+    <div class="form-card">
+      <h3>{{ editMode ? '✏️ Modifier le service' : '➕ Nouveau service' }}</h3>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nom du service *</label>
+          <input type="text" [(ngModel)]="formData.name" placeholder="Ex: Coupe Homme">
+        </div>
+        
+        <div class="form-group">
+          <label>Prix (DH) *</label>
+          <input type="number" [(ngModel)]="formData.price" placeholder="Ex: 80">
+        </div>
+        
+        <div class="form-group">
+          <label>Durée (minutes) *</label>
+          <input type="number" [(ngModel)]="formData.durationMinutes" placeholder="Ex: 30">
+        </div>
+        
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" [(ngModel)]="formData.description" placeholder="Description du service">
+        </div>
+        
+        <div class="form-group full-width">
+          <label>
+            <input type="checkbox" [(ngModel)]="formData.isActive">
+            Service actif
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-secondary" (click)="closeForm()">Annuler</button>
+        <button class="btn btn-primary" (click)="submitForm()" [disabled]="loading">
+          {{ loading ? 'Enregistrement...' : (editMode ? 'Mettre à jour' : 'Créer') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des services -->
+  <div *ngIf="!loading && services.length === 0" class="empty">
+    <p>Aucun service pour ce salon</p>
+    <button class="btn btn-primary" (click)="openCreateForm()">➕ Créer un service</button>
+  </div>
+
+  <div *ngIf="!loading && services.length > 0" class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Durée</th>
+          <th>Description</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let service of services">
+          <td><strong>{{ service.name }}</strong></td>
+          <td>{{ service.price }} DH</td>
+          <td>{{ service.durationMinutes }} min</td>
+          <td>{{ service.description || '-' }}</td>
+          <td>
+            <span class="status-badge" [class.active]="service.isActive">
+              {{ service.isActive ? '✅ Actif' : '❌ Inactif' }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-edit" (click)="openEditForm(service)">✏️</button>
+              <button class="btn-toggle" (click)="toggleActive(service)">
+                {{ service.isActive ? '🔴 Désactiver' : '🟢 Activer' }}
+              </button>
+              <button class="btn-delete" (click)="deleteService(service.id)">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

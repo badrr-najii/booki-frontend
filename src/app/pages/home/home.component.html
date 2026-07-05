@@ -1,0 +1,121 @@
+<!-- src/app/pages/home/home.component.html -->
+<div class="home-container">
+
+  <!-- ===== HERO SECTION ===== -->
+  <div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">💈 BARBER</div>
+      <h1>Booki<span>.ma</span></h1>
+      <p>Trouvez et réservez votre salon de coiffure préféré</p>
+      <div class="hero-buttons">
+  <!-- ✅ SUPPRIMER fragment="salons" -->
+  <button (click)="scrollToSalons()" class="btn btn-primary btn-lg">
+    📅 Réserver maintenant
+  </button>
+  <button (click)="scrollToSalons()" class="btn btn-outline btn-lg">
+    Voir les salons
+  </button>
+</div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION À PROPOS ===== -->
+  <div class="about-section" id="about">
+    <div class="about-content">
+      <h2>✂️ Bienvenue sur Booki.ma</h2>
+      <p>
+        Une coupe de cheveux est bien plus qu'une simple coupe, c'est une expérience
+        qui allie art et savoir-faire. Booki.ma vous met en relation avec les meilleurs
+        salons de coiffure au Maroc.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-number">+50</span>
+          <span class="stat-label">Salons partenaires</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">+1000</span>
+          <span class="stat-label">Réservations</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">4.8</span>
+          <span class="stat-label">Note moyenne</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SALONS DISPONIBLES ===== -->
+  <div class="salons-section" id="salons">
+    <div class="section-header">
+      <h2>✨ Découvrez nos salons</h2>
+      <p class="section-subtitle">Les meilleurs salons de coiffure près de chez vous</p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading">
+      <span class="spinner"></span>
+      Chargement des salons...
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error" class="error">
+      ❌ {{ error }}
+    </div>
+
+    <!-- Salons Grid -->
+    <div class="salons-grid" *ngIf="!loading && !error">
+      <div class="salon-card" *ngFor="let salon of salons">
+        <!-- Image -->
+        <div class="salon-image">
+          <img [src]="salon.imageUrl" [alt]="salon.name" loading="eager"
+            (error)="$event.target.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=300&fit=crop'">
+          <div class="salon-badge">
+            ⭐ {{ salon.rating || '4.5' }}
+          </div>
+          <div class="salon-status" *ngIf="salon.isActive === false">
+            Fermé
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="salon-info">
+          <h3>{{ salon.name }}</h3>
+          <p class="salon-city">📍 {{ salon.city || 'Ville non spécifiée' }}</p>
+          <p class="salon-address">{{ salon.address || 'Adresse non spécifiée' }}</p>
+          <p class="salon-phone">📞 {{ salon.phoneNumber || 'Non renseigné' }}</p>
+          <div class="salon-footer">
+            <span class="salon-reviews">
+              {{ salon.reviewCount || 0 }} avis
+            </span>
+            <a [routerLink]="['/salon', salon.id]" class="btn btn-primary">
+              Voir le salon
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aucun salon -->
+    <p *ngIf="salons.length === 0 && !loading && !error" class="text-center">
+      Aucun salon disponible pour le moment.
+    </p>
+  </div>
+
+  <!-- ===== CALL TO ACTION ===== -->
+  <div class="cta-section">
+    <div class="cta-content">
+      <h2>💈 Vous êtes propriétaire d'un salon ?</h2>
+      <p>Rejoignez Booki.ma et augmentez votre visibilité en ligne</p>
+      <div class="cta-buttons">
+        <a routerLink="/register" class="btn btn-primary btn-lg">
+          🚀 Commencer maintenant
+        </a>
+        <a routerLink="/login" class="btn btn-outline-dark btn-lg">
+          🔐 Se connecter
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<!-- src/app/pages/dashboard/booking-management/booking-management.component.html -->
+<div class="booking-management">
+  <div class="header">
+    <h2>📅 Gestion des réservations</h2>
+    <a routerLink="/dashboard" class="btn btn-secondary">← Retour au dashboard</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement des réservations...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && bookings.length === 0" class="empty">
+    <p>Aucune réservation pour ce salon</p>
+  </div>
+
+  <div *ngIf="!loading && bookings.length > 0" class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Service</th>
+          <th>Date</th>
+          <th>Heure</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of bookings">
+          <td>
+            <strong>{{ booking.clientName }}</strong>
+            <br>
+            <small>{{ booking.clientPhone }}</small>
+          </td>
+          <td>{{ booking.serviceName }}</td>
+          <td>{{ booking.bookingDate | date:'dd/MM/yyyy' }}</td>
+          <td>{{ booking.startTime | slice:0:5 }} - {{ booking.endTime | slice:0:5 }}</td>
+          <td>
+            <span class="status-badge" [class]="getStatusClass(booking.status)">
+              {{ getStatusLabel(booking.status) }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button *ngIf="booking.status === 0" 
+                      class="btn-confirm" 
+                      (click)="confirmBooking(booking.id)">
+                ✅ Confirmer
+              </button>
+              <button *ngIf="booking.status === 1" 
+                      class="btn-complete" 
+                      (click)="completeBooking(booking.id)">
+                ⭐ Terminer
+              </button>
+              <button *ngIf="booking.status !== 2 && booking.status !== 3" 
+                      class="btn-cancel" 
+                      (click)="cancelBooking(booking.id)">
+                ❌ Annuler
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

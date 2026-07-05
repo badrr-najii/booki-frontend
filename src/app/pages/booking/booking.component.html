@@ -1,0 +1,164 @@
+<!-- src/app/pages/booking/booking.component.html -->
+<div class="booking-container">
+    <div class="booking-header">
+        <h1>📅 Réserver</h1>
+        <p>{{ salon?.name }} - {{ salon?.city }}</p>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps">
+        <div class="step" [class.active]="step >= 1" [class.completed]="step > 1">
+            <span class="step-number">1</span>
+            <span class="step-label">Service</span>
+        </div>
+        <div class="step-line" [class.active]="step > 1"></div>
+        <div class="step" [class.active]="step >= 2" [class.completed]="step > 2">
+            <span class="step-number">2</span>
+            <span class="step-label">Date & Heure</span>
+        </div>
+        <div class="step-line" [class.active]="step > 2"></div>
+        <div class="step" [class.active]="step >= 3" [class.completed]="step > 3">
+            <span class="step-number">3</span>
+            <span class="step-label">Infos</span>
+        </div>
+        <div class="step-line" [class.active]="step > 3"></div>
+        <div class="step" [class.active]="step >= 4">
+            <span class="step-number">4</span>
+            <span class="step-label">Confirmation</span>
+        </div>
+    </div>
+
+    <!-- Error/Success -->
+    <div *ngIf="error" class="alert error">{{ error }}</div>
+    <div *ngIf="success" class="alert success">{{ success }}</div>
+
+    <!-- Step 1: Service Selection -->
+    <div *ngIf="step === 1" class="step-content">
+        <h2>Choisissez un service</h2>
+        <div class="services-grid">
+            <div class="service-card" *ngFor="let service of services" (click)="selectService(service)">
+                <h3>{{ service.name }}</h3>
+                <p class="price">{{ service.price }} DH</p>
+                <p class="duration">⏱️ {{ service.durationMinutes }} min</p>
+                <p class="description">{{ service.description }}</p>
+                <button class="btn btn-primary btn-sm">Sélectionner</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2: Date & Time -->
+    <div *ngIf="step === 2" class="step-content">
+        <h2>Choisissez une date et heure</h2>
+        <p class="selected-service">Service : {{ selectedService?.name }} - {{ selectedService?.price }} DH</p>
+
+        <div class="date-time">
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" [(ngModel)]="selectedDate" (change)="loadAvailableSlots()" [min]="today">
+            </div>
+
+            <!-- ✅ Coiffeur (optionnel) -->
+            <div class="form-group">
+                <label>Coiffeur (optionnel)</label>
+                <select [(ngModel)]="selectedEmployee" (change)="loadAvailableSlots()">
+                    <option [ngValue]="null">Tous les coiffeurs</option>
+                    <option *ngFor="let emp of employees" [ngValue]="emp">
+                        {{ emp.fullName }} {{ emp.specialty ? '- ' + emp.specialty : '' }}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Créneaux -->
+        <div *ngIf="loading" class="loading">Chargement des créneaux...</div>
+
+        <div *ngIf="availableSlots.length > 0 && !loading" class="slots-grid">
+            <div class="slot" *ngFor="let slot of availableSlots" [class.selected]="selectedTime === slot.startTime"
+                (click)="selectTime(slot)">
+                {{ slot.startTime.substring(0, 5) }} - {{ slot.endTime.substring(0, 5) }}
+                <span *ngIf="slot.employeeName" class="employee-name">👤 {{ slot.employeeName }}</span>
+            </div>
+        </div>
+
+        <p *ngIf="availableSlots.length === 0 && !loading && selectedDate" class="no-slots">
+            Aucun créneau disponible pour cette date
+        </p>
+
+        <div class="actions">
+            <button class="btn btn-secondary" (click)="goToStep(1)">← Retour</button>
+        </div>
+    </div>
+
+    <!-- Step 3: Client Info -->
+    <div *ngIf="step === 3" class="step-content">
+        <h2>Vos informations</h2>
+
+        <div class="booking-summary">
+            <p><strong>Service :</strong> {{ selectedService?.name }}</p>
+            <p><strong>Prix :</strong> {{ selectedService?.price }} DH</p>
+            <p><strong>Date :</strong> {{ selectedDate }}</p>
+            <p><strong>Heure :</strong> {{ selectedTime }}</p>
+            <p *ngIf="selectedEmployee"><strong>Coiffeur :</strong> {{ selectedEmployee?.fullName }}</p>
+        </div>
+
+        <div class="form">
+            <div class="form-group">
+                <label>Nom complet *</label>
+                <input type="text" [(ngModel)]="clientName" placeholder="Votre nom">
+            </div>
+            <div class="form-group">
+                <label>Téléphone *</label>
+                <input type="tel" [(ngModel)]="clientPhone" placeholder="06 XX XX XX XX">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" [(ngModel)]="clientEmail" placeholder="votre@email.com">
+            </div>
+            <div class="form-group">
+                <label>Notes</label>
+                <textarea [(ngModel)]="notes" placeholder="Informations complémentaires..."></textarea>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-secondary" (click)="goToStep(2)">← Retour</button>
+            <button class="btn btn-primary" (click)="submitBooking()" [disabled]="loading">
+                {{ loading ? 'Envoi...' : '✅ Confirmer la réservation' }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Step 4: Confirmation avec paiement Stripe -->
+    <div *ngIf="step === 4" class="step-content confirmation">
+        <div class="confirmation-icon">✅</div>
+        <h2>Réservation confirmée !</h2>
+        <p>Votre rendez-vous est bien enregistré.</p>
+        
+        <!-- ✅ AJOUTER LE BOUTON DE PAIEMENT STRIPE -->
+        <div class="payment-section" style="margin: 20px 0; text-align: center;">
+            <button 
+                (click)="payWithStripe()" 
+                class="btn btn-success btn-lg"
+                style="padding: 14px 40px; font-size: 18px; background: #635bff; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                💳 Payer maintenant - {{ selectedService?.price }} DH
+            </button>
+            <p style="font-size: 12px; color: #6b7280; margin-top: 8px;">
+                🔒 Paiement sécurisé via Stripe
+            </p>
+        </div>
+
+        <div class="booking-summary">
+            <p><strong>Salon :</strong> {{ salon?.name }}</p>
+            <p><strong>Service :</strong> {{ selectedService?.name }}</p>
+            <p><strong>Date :</strong> {{ selectedDate }}</p>
+            <p><strong>Heure :</strong> {{ selectedTime }}</p>
+            <p><strong>Client :</strong> {{ clientName }}</p>
+            <p><strong>Téléphone :</strong> {{ clientPhone }}</p>
+        </div>
+        
+        <div class="actions">
+            <a routerLink="/" class="btn btn-primary">🏠 Retour à l'accueil</a>
+            <button class="btn btn-secondary" (click)="resetBooking()">📅 Nouvelle réservation</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+<!-- src/app/pages/create-salon/create-salon.component.html -->
+<div class="create-salon-container">
+  <div class="create-salon-card">
+    <div class="header">
+      <h2>➕ Créer un salon</h2>
+      <p>Ajoutez votre salon à Booki.ma</p>
+      <a routerLink="/dashboard" class="btn-back">← Retour</a>
+    </div>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <!-- Nom du salon -->
+        <div class="form-group full-width">
+          <label>Nom du salon *</label>
+          <input type="text" [(ngModel)]="salon.name" name="name" placeholder="Ex: Elite Coiffure" required>
+        </div>
+
+        <!-- Slug -->
+        <div class="form-group">
+          <label>Slug *</label>
+          <input type="text" [(ngModel)]="salon.slug" name="slug" placeholder="ex: elite-coiffure" required>
+          <small>Utilisé dans l'URL : booki.ma/salon/elite-coiffure</small>
+        </div>
+
+        <!-- Ville -->
+        <div class="form-group">
+          <label>Ville *</label>
+          <input type="text" [(ngModel)]="salon.city" name="city" placeholder="Ex: Casablanca" required>
+        </div>
+
+        <!-- Adresse -->
+        <div class="form-group full-width">
+          <label>Adresse</label>
+          <input type="text" [(ngModel)]="salon.address" name="address" placeholder="Ex: 123 Boulevard de la Corniche">
+        </div>
+
+        <!-- Téléphone -->
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" [(ngModel)]="salon.phoneNumber" name="phoneNumber" placeholder="Ex: 0522123456">
+        </div>
+
+        <!-- ✅ EMAIL (AJOUTER CE CHAMP) -->
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="salon.email" name="email" placeholder="Ex: contact@salon.ma">
+        </div>
+
+        <!-- Description -->
+        <div class="form-group full-width">
+          <label>Description</label>
+          <textarea [(ngModel)]="salon.description" name="description" rows="3" placeholder="Description de votre salon"></textarea>
+        </div>
+
+        <!-- Logo URL -->
+        <div class="form-group">
+          <label>Logo URL</label>
+          <input type="url" [(ngModel)]="salon.logoUrl" name="logoUrl" placeholder="https://example.com/logo.png">
+        </div>
+
+        <!-- Latitude -->
+        <div class="form-group">
+          <label>Latitude</label>
+          <input type="number" [(ngModel)]="salon.latitude" name="latitude" placeholder="33.5899" step="0.0001">
+        </div>
+
+        <!-- Longitude -->
+        <div class="form-group">
+          <label>Longitude</label>
+          <input type="number" [(ngModel)]="salon.longitude" name="longitude" placeholder="-7.6201" step="0.0001">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="goBack()">Annuler</button>
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          {{ loading ? 'Création en cours...' : '✅ Créer le salon' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

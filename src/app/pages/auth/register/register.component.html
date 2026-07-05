@@ -1,0 +1,133 @@
+<!-- src/app/pages/auth/register/register.component.html -->
+<div class="register-page">
+  <div class="register-container">
+    <!-- Left side - Image/Info -->
+    <div class="register-left">
+      <div class="register-brand">
+        <h1>💈 Booki<span>.ma</span></h1>
+        <p>La plateforme de réservation pour salons de coiffure au Maroc.</p>
+        <div class="register-features">
+          <div class="feature">
+            <span>✅</span> Créez votre compte gratuitement
+          </div>
+          <div class="feature">
+            <span>✅</span> Gérez vos salons et services
+          </div>
+          <div class="feature">
+            <span>✅</span> Recevez des réservations en ligne
+          </div>
+          <div class="feature">
+            <span>✅</span> Développez votre activité
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right side - Register Form -->
+    <div class="register-right">
+      <div class="register-card">
+        <div class="register-header">
+          <h2>📝 Créer un compte</h2>
+          <p>Rejoignez Booki.ma et gérez votre salon facilement</p>
+        </div>
+
+        <!-- Error message -->
+        <div *ngIf="error" class="alert alert-error">
+          {{ error }}
+        </div>
+
+        <!-- Success message -->
+        <div *ngIf="success" class="alert alert-success">
+          {{ success }}
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="register-form">
+          <div class="form-group">
+            <label for="fullName">👤 Nom complet</label>
+            <input
+              type="text"
+              id="fullName"
+              [(ngModel)]="user.fullName"
+              name="fullName"
+              placeholder="Ex: Ahmed El Amrani"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">📧 Email</label>
+            <input
+              type="email"
+              id="email"
+              [(ngModel)]="user.email"
+              name="email"
+              placeholder="votre@email.com"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phoneNumber">📱 Téléphone</label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              [(ngModel)]="user.phoneNumber"
+              name="phoneNumber"
+              placeholder="0612345678"
+              required
+              autocomplete="tel"
+            >
+          </div>
+          <!-- ✅ AJOUT DU CHAMP ROLE -->
+          <div class="form-group">
+            <label>👤 Type de compte</label>
+            <select [(ngModel)]="user.role" name="role" required>
+              <option [value]="2">Client</option>
+              <option [value]="0">Propriétaire (Salon)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="password">🔑 Mot de passe</label>
+            <div class="password-wrapper">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="password"
+                [(ngModel)]="user.password"
+                name="password"
+                placeholder="Minimum 6 caractères"
+                required
+                autocomplete="new-password"
+              >
+              <button type="button" class="password-toggle" (click)="togglePassword()">
+                {{ showPassword ? '🙈' : '👁️' }}
+              </button>
+            </div>
+            <div class="password-hints" *ngIf="user.password.length > 0">
+              <span [class.valid]="user.password.length >= 6">✔️ Au moins 6 caractères</span>
+              <span [class.valid]="hasNumber(user.password)">✔️ Un chiffre</span>
+              <span [class.valid]="hasUpperCase(user.password)">✔️ Une majuscule</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" [(ngModel)]="acceptTerms" name="terms">
+              J'accepte les <a href="#" class="terms-link">conditions d'utilisation</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-register" [disabled]="loading || !acceptTerms">
+            {{ loading ? '⏳ Inscription en cours...' : '🚀 S\'inscrire' }}
+          </button>
+        </form>
+
+        <div class="register-footer">
+          <p>Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
