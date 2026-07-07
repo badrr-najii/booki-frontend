@@ -150,7 +150,14 @@ getUserIdFromToken(): string | null {
     return null;
   }
 }
-
+resetPassword(data: { 
+  email: string, 
+  token: string, 
+  newPassword: string, 
+  confirmPassword: string 
+}): Observable<any> {
+  return this.http.post(`${this.API_URL}/auth/reset-password`, data);
+}
 
   getRole(): string | null {
   const token = this.getToken();
