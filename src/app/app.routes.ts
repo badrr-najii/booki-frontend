@@ -19,6 +19,7 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { AuthGuard } from './guards/auth.guard';
 import { PaymentSuccessComponent } from './pages/payment-success/payment-success.component'; 
 import { ConfirmEmailComponent } from './pages/confirm-email/confirm-email.component';
+import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -53,8 +54,10 @@ export const routes: Routes = [
   { path: 'about', component: AboutComponent },
   { path: 'contact', component: ContactComponent },
   { path: 'partenaire', component: PartenaireComponent },
-  { path: '**', redirectTo: '' },
-   { path: 'payment-success', component: PaymentSuccessComponent },
+  { path: 'payment-success', component: PaymentSuccessComponent },
   { path: 'payment-cancel', redirectTo: '' },
    { path: 'confirm-email', component: ConfirmEmailComponent },
+    { path: 'reset-password', component: ResetPasswordComponent },
+  { path: '**', redirectTo: '' }
+   
 ];
