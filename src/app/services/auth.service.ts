@@ -150,14 +150,40 @@ getUserIdFromToken(): string | null {
     return null;
   }
 }
-resetPassword(data: { 
-  email: string, 
-  token: string, 
-  newPassword: string, 
-  confirmPassword: string 
-}): Observable<any> {
-  return this.http.post(`${this.API_URL}/auth/reset-password`, data);
-}
+
+ // ✅ FORGOT PASSWORD
+  forgotPassword(email: string): Observable<any> {
+    return this.http.post(`${this.API_URL}/auth/forgot-password`, { email });
+  }
+
+   // ✅ RESET PASSWORD (UNIQUE)
+  resetPassword(data: { 
+    email: string, 
+    token: string, 
+    newPassword: string, 
+    confirmPassword: string 
+  }): Observable<any> {
+    return this.http.post(`${this.API_URL}/auth/reset-password`, data);
+  }
+
+  // ✅ CONFIRM EMAIL (UNIQUE)
+  confirmEmail(email: string, token: string): Observable<any> {
+    return this.http.post(`${this.API_URL}/auth/confirm-email`, { email, token });
+  }
+
+  // ✅ RESEND CONFIRMATION (UNIQUE)
+  resendConfirmation(email: string): Observable<any> {
+    return this.http.post(`${this.API_URL}/auth/resend-confirmation`, { email });
+  }
+
+  // ✅ CHANGE PASSWORD
+  changePassword(data: { 
+    currentPassword: string, 
+    newPassword: string, 
+    confirmPassword: string 
+  }): Observable<any> {
+    return this.http.post(`${this.API_URL}/auth/change-password`, data);
+  }
 
   getRole(): string | null {
   const token = this.getToken();
@@ -178,13 +204,5 @@ resetPassword(data: {
     return null;
   }
 }
-// ✅ Confirmer l'email
-confirmEmail(email: string, token: string): Observable<any> {
-  return this.http.post(`${this.API_URL}/auth/confirm-email`, { email, token });
-}
 
-// ✅ Renvoyer l'email de confirmation
-resendConfirmation(email: string): Observable<any> {
-  return this.http.post(`${this.API_URL}/auth/resend-confirmation`, { email });
-}
 }

@@ -27,7 +27,17 @@ export class ConfirmEmailComponent implements OnInit {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.email = params['email'] || '';
-      this.token = params['token'] || '';
+       // ✅ Nettoyer le token : supprimer les espaces, retours à la ligne, etc.
+      let rawToken = params['token'] || '';
+      // Décoder, puis enlever tous les espaces et caractères invisibles
+        this.token = decodeURIComponent(rawToken)
+      .replace(/\s/g, '')      // Supprime tous les espaces
+      .replace(/\n/g, '')      // Supprime les retours à la ligne
+      .replace(/\r/g, '');     // Supprime les retours chariot
+ 
+
+      console.log('📧 Email:', this.email);
+    console.log('🔑 Token (décodé):', this.token);
 
       if (this.email && this.token) {
         this.confirmEmail();

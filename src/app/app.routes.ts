@@ -20,6 +20,8 @@ import { AuthGuard } from './guards/auth.guard';
 import { PaymentSuccessComponent } from './pages/payment-success/payment-success.component'; 
 import { ConfirmEmailComponent } from './pages/confirm-email/confirm-email.component';
 import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
+import { ForgotPasswordComponent } from './pages/auth/forgot-password/forgot-password.component';
+
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -58,6 +60,7 @@ export const routes: Routes = [
   { path: 'payment-cancel', redirectTo: '' },
    { path: 'confirm-email', component: ConfirmEmailComponent },
     { path: 'reset-password', component: ResetPasswordComponent },
+    { path: 'forgot-password', component: ForgotPasswordComponent },
   { path: '**', redirectTo: '' }
    
 ];
