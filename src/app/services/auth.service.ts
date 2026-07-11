@@ -155,6 +155,7 @@ getUserIdFromToken(): string | null {
   forgotPassword(email: string): Observable<any> {
     return this.http.post(`${this.API_URL}/auth/forgot-password`, { email });
   }
+  
 
    // ✅ RESET PASSWORD (UNIQUE)
   resetPassword(data: { 
@@ -175,6 +176,7 @@ getUserIdFromToken(): string | null {
   resendConfirmation(email: string): Observable<any> {
     return this.http.post(`${this.API_URL}/auth/resend-confirmation`, { email });
   }
+  
 
   // ✅ CHANGE PASSWORD
   changePassword(data: { 
@@ -204,5 +206,6 @@ getUserIdFromToken(): string | null {
     return null;
   }
 }
+
 
 }
