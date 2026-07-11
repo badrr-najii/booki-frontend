@@ -47,6 +47,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  overflow: visible;
 }
 
 .nav-links a {
@@ -171,4 +172,26 @@
     font-size: 12px;
     padding: 4px 10px;
   }
+
+  .nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* ✅ Permet aux dropdowns de dépasser */
+  overflow: visible;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+  /* ✅ Évite que les éléments prennent trop de largeur */
+  flex-shrink: 0;
+}
+.nav-links app-notification {
+  display: flex;
+  align-items: center;
+}
 }

@@ -44,68 +44,64 @@ export class RegisterComponent {
   }
 
    onSubmit(): void {
-    // ✅ Log des données envoyées
-    console.log('📤 Données envoyées :', this.user);
-    
-    // ✅ Vérifier que l'URL de l'API est correcte
-    console.log('🌐 URL API :', this.authService['API_URL']);
-    
-    // Validation
-    if (!this.user.fullName || !this.user.email || !this.user.password || !this.user.phoneNumber) {
-      this.error = 'Veuillez remplir tous les champs';
-      return;
-    }
+  // ✅ Convertir le rôle en nombre
+  const payload = {
+    ...this.user,
+    role: Number(this.user.role)
+  };
 
-    if (this.user.password.length < 6) {
-      this.error = 'Le mot de passe doit contenir au moins 6 caractères';
-      return;
-    }
+  console.log('📤 Données envoyées :', payload);
 
-    // ✅ Validation email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(this.user.email)) {
-      this.error = 'Veuillez entrer un email valide';
-      return;
-    }
-
-    if (!this.acceptTerms) {
-      this.error = 'Veuillez accepter les conditions d\'utilisation';
-      return;
-    }
-
-    this.loading = true;
-    this.error = '';
-    this.success = '';
-
-    this.authService.register(this.user).subscribe({
-      next: (response) => {
-        console.log('✅ Inscription réussie :', response);
-        this.loading = false;
-        this.success = '✅ Inscription réussie ! Un email de confirmation vous a été envoyé.';
-        setTimeout(() => {
-          this.router.navigate(['/login']);
-        }, 3000);
-      },
-      error: (err) => {
-        this.loading = false;
-        console.error('❌ Erreur d\'inscription :', err);
-        
-        // ✅ Log détaillé de l'erreur
-        console.log('❌ Status :', err.status);
-        console.log('❌ Message :', err.message);
-        console.log('❌ Erreur :', err.error);
-
-        if (err.error?.errors) {
-          const errors = Object.values(err.error.errors).flat();
-          this.error = errors.join(' ');
-        } else if (err.error?.message) {
-          this.error = err.error.message;
-        } else if (err.error) {
-          this.error = err.error;
-        } else {
-          this.error = '❌ Une erreur est survenue. Veuillez réessayer.';
-        }
-      }
-    });
+  // Validation
+  if (!payload.fullName || !payload.email || !payload.password || !payload.phoneNumber) {
+    this.error = 'Veuillez remplir tous les champs';
+    return;
   }
+
+  if (payload.password.length < 6) {
+    this.error = 'Le mot de passe doit contenir au moins 6 caractères';
+    return;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(payload.email)) {
+    this.error = 'Veuillez entrer un email valide';
+    return;
+  }
+
+  if (!this.acceptTerms) {
+    this.error = 'Veuillez accepter les conditions d\'utilisation';
+    return;
+  }
+
+  this.loading = true;
+  this.error = '';
+  this.success = '';
+
+  this.authService.register(payload).subscribe({
+    next: (response) => {
+      console.log('✅ Inscription réussie :', response);
+      this.loading = false;
+      this.success = '✅ Inscription réussie ! Un email de confirmation vous a été envoyé.';
+      setTimeout(() => {
+        this.router.navigate(['/login']);
+      }, 3000);
+    },
+    error: (err) => {
+      this.loading = false;
+      console.error('❌ Erreur d\'inscription :', err);
+      
+      if (err.error?.errors) {
+        const errors = Object.values(err.error.errors).flat();
+        this.error = errors.join(' ');
+      } else if (err.error?.message) {
+        this.error = err.error.message;
+      } else if (err.error) {
+        this.error = err.error;
+      } else {
+        this.error = '❌ Une erreur est survenue. Veuillez réessayer.';
+      }
+    }
+  });
+}
 }
