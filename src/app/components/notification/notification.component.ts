@@ -43,7 +43,11 @@ export class NotificationComponent implements OnInit {
       next: (data) => {
         this.unreadCount = data.length;
       },
-      error: (err) => console.error(err)
+      error: (err) => {
+        console.error('Erreur chargement notifications non lues:', err);
+         this.unreadCount = 0; // fallback
+      }
+      
     });
   }
 
