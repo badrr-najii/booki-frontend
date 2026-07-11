@@ -21,6 +21,8 @@ import { PaymentSuccessComponent } from './pages/payment-success/payment-success
 import { ConfirmEmailComponent } from './pages/confirm-email/confirm-email.component';
 import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
 import { ForgotPasswordComponent } from './pages/auth/forgot-password/forgot-password.component';
+import { SubscriptionPlansComponent } from './components/subscription-plans/subscription-plans.component';
+import { NotificationComponent } from './components/notification/notification.component';
 
 
 export const routes: Routes = [
@@ -31,6 +33,8 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard],},
+   { path: 'notifications', component: NotificationComponent, canActivate: [AuthGuard] },
+   { path: 'subscription', component: SubscriptionPlansComponent, canActivate: [AuthGuard] },
   { 
     path: 'dashboard/salon/:salonId/bookings', 
     component: BookingManagementComponent,

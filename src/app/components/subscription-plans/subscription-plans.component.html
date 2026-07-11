@@ -1,0 +1,74 @@
+<!-- src/app/components/subscription-plans/subscription-plans.component.html -->
+<div class="subscription-plans">
+  <h2>📊 Choisissez votre plan</h2>
+  <p class="subtitle">Des plans adaptés à tous les salons</p>
+
+  <div class="plans-grid">
+    <div *ngFor="let plan of plans" 
+         class="plan-card" 
+         [class.popular]="plan.isPopular"
+         [class.current]="plan.plan === currentPlan">
+      
+      <div class="plan-badge" *ngIf="plan.isPopular">⭐ Populaire</div>
+      <div class="plan-badge current-badge" *ngIf="plan.plan === currentPlan">✅ Actuel</div>
+
+      <h3>{{ plan.name }}</h3>
+      <div class="plan-price">
+        <span class="price">{{ plan.price }} DH</span>
+        <span class="period">/ mois</span>
+      </div>
+
+      <ul class="plan-features">
+        <li *ngFor="let feature of plan.features">
+          <span class="check">✅</span> {{ feature }}
+        </li>
+      </ul>
+
+      <button class="btn" 
+              [class.btn-primary]="plan.plan !== currentPlan"
+              [class.btn-secondary]="plan.plan === currentPlan"
+              (click)="selectPlan(plan)"
+              [disabled]="loading || plan.plan === currentPlan">
+        {{ plan.plan === currentPlan ? 'Plan actuel' : 'Choisir' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="plan-comparison">
+    <h3>📋 Comparaison des plans</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Fonctionnalité</th>
+          <th *ngFor="let plan of plans">{{ plan.name }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Salons</td>
+          <td *ngFor="let plan of plans">{{ plan.maxSalons }}</td>
+        </tr>
+        <tr>
+          <td>Employés</td>
+          <td *ngFor="let plan of plans">{{ plan.maxEmployees }}</td>
+        </tr>
+        <tr>
+          <td>Réservations / mois</td>
+          <td *ngFor="let plan of plans">{{ plan.maxBookingsPerMonth }}</td>
+        </tr>
+        <tr>
+          <td>Statistiques avancées</td>
+          <td *ngFor="let plan of plans">{{ plan.hasAdvancedStats ? '✅' : '❌' }}</td>
+        </tr>
+        <tr>
+          <td>Export</td>
+          <td *ngFor="let plan of plans">{{ plan.hasExport ? '✅' : '❌' }}</td>
+        </tr>
+        <tr>
+          <td>Support prioritaire</td>
+          <td *ngFor="let plan of plans">{{ plan.hasPrioritySupport ? '✅' : '❌' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

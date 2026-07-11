@@ -1,0 +1,56 @@
+<!-- src/app/components/review/review.component.html -->
+<div class="review-section">
+  <h3>⭐ Avis clients</h3>
+  
+  <!-- Statistiques -->
+  <div class="review-stats" *ngIf="stats">
+    <div class="stats-summary">
+      <div class="average-rating">
+        <span class="rating-number">{{ stats.averageRating | number:'1.1-1' }}</span>
+        <span class="rating-stars">⭐</span>
+        <span class="rating-count">{{ stats.totalReviews }} avis</span>
+      </div>
+      <div class="rating-distribution">
+        <div *ngFor="let star of [5,4,3,2,1]" class="rating-bar">
+          <span>{{ star }}⭐</span>
+          <div class="bar">
+            <div class="bar-fill" [style.width.%]="stats.distribution[star] || 0"></div>
+          </div>
+          <span>{{ stats.distribution[star] || 0 }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulaire d'avis -->
+  <div class="review-form" *ngIf="canReview">
+    <h4>Donnez votre avis</h4>
+    <div class="star-rating">
+      <span *ngFor="let star of [1,2,3,4,5]" 
+            (click)="newReview.rating = star"
+            [class.active]="star <= newReview.rating">
+        ⭐
+      </span>
+    </div>
+    <textarea [(ngModel)]="newReview.comment" placeholder="Votre commentaire..."></textarea>
+    <button (click)="submitReview()" [disabled]="!newReview.rating || !newReview.comment">
+      Envoyer l'avis
+    </button>
+  </div>
+
+  <!-- Liste des avis -->
+  <div class="reviews-list">
+    <div *ngFor="let review of reviews" class="review-item">
+      <div class="review-header">
+        <span class="reviewer-name">{{ review.clientName }}</span>
+        <span class="review-rating">{{ '⭐'.repeat(review.rating) }}</span>
+        <span class="review-date">{{ review.createdAt | date:'dd/MM/yyyy' }}</span>
+      </div>
+      <p class="review-comment">{{ review.comment }}</p>
+      <div class="review-response" *ngIf="review.salonResponse">
+        <strong>Réponse du salon :</strong>
+        <p>{{ review.salonResponse }}</p>
+      </div>
+    </div>
+  </div>
+</div>

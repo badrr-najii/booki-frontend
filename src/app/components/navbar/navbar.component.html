@@ -6,26 +6,22 @@
       <span class="logo-icon">💈</span>
       Booki<span>.ma</span>
     </a>
-    
+
     <ul class="nav-links">
       <!-- Accueil -->
       <li>
-        <a (click)="goToHome()" 
-           [class.active]="currentUrl === '/' || currentUrl === ''" 
-           style="cursor: pointer;">
+        <a (click)="goToHome()" [class.active]="currentUrl === '/' || currentUrl === ''" style="cursor: pointer;">
           Accueil
         </a>
       </li>
-      
+
       <!-- ✅ Dashboard : Afficher SEULEMENT si Owner (0) ou Admin (1) -->
       <li *ngIf="isLoggedIn && (userRole === 0 || userRole === 1)">
-  <a routerLink="/dashboard" 
-     class="nav-link"
-     [class.active]="currentUrl.includes('/dashboard')">
-    📊 Dashboard
-  </a>
-</li>
-      
+        <a routerLink="/dashboard" class="nav-link" [class.active]="currentUrl.startsWith('/dashboard')">
+          📊 Dashboard
+        </a>
+      </li>
+
       <!-- Connexion (déconnecté uniquement) -->
       <li *ngIf="!isLoggedIn">
         <a routerLink="/login" class="btn-login">Connexion</a>
@@ -33,13 +29,23 @@
       <li *ngIf="!isLoggedIn">
         <a routerLink="/register" class="btn-login-outline">S'inscrire</a>
       </li>
-      
+
       <!-- Utilisateur connecté -->
       <li *ngIf="isLoggedIn" class="user-menu">
         <span class="user-name">👋 {{ userName }}</span>
         <a (click)="logout()" class="btn-login" style="cursor: pointer;">
           Déconnexion
         </a>
+      </li>
+
+      <!-- ✅ Notifications : tout le monde connecté -->
+      <li *ngIf="isLoggedIn" class="nav-item">
+        <app-notification></app-notification>
+      </li>
+
+      <!-- ✅ Abonnement : Owner ou Admin -->
+      <li *ngIf="isLoggedIn && (userRole === 0 || userRole === 1)">
+        <a routerLink="/subscription" class="nav-link">📊 Abonnement</a>
       </li>
     </ul>
   </div>
