@@ -1,5 +1,7 @@
 <!-- src/app/components/notification/notification.component.html -->
-<div class="notification-wrapper">
+
+<!-- ✅ Cacher le bouton quand on est sur la page /notifications -->
+<div class="notification-wrapper" *ngIf="router.url !== '/notifications'">
   <button class="notification-btn" (click)="toggleDropdown()">
     🔔
     <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
@@ -38,6 +40,37 @@
 
     <div class="dropdown-footer">
       <a routerLink="/notifications">Voir toutes</a>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Page complète des notifications (sans le bouton) -->
+<div class="notifications-page" *ngIf="router.url === '/notifications'">
+  <div class="page-header">
+    <h2>🔔 Toutes les notifications</h2>
+    <button *ngIf="unreadCount > 0" class="mark-all-btn" (click)="markAllAsRead()">
+      Tout marquer comme lu
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+  
+  <div *ngIf="!loading && notifications.length === 0" class="empty">
+    Aucune notification
+  </div>
+
+  <div *ngFor="let notif of notifications" 
+       class="notification-item" 
+       [class.unread]="!notif.isRead">
+    <div class="notification-icon">{{ getIcon(notif.type) }}</div>
+    <div class="notification-content">
+      <div class="notification-title">{{ notif.title }}</div>
+      <div class="notification-message">{{ notif.message }}</div>
+      <div class="notification-time">{{ getTimeAgo(notif.createdAt) }}</div>
+    </div>
+    <div class="notification-actions">
+      <button *ngIf="!notif.isRead" (click)="markAsRead(notif.id)" class="read-btn">✅</button>
+      <button (click)="deleteNotification(notif.id)" class="delete-btn">🗑️</button>
     </div>
   </div>
 </div>

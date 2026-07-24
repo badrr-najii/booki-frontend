@@ -1,10 +1,24 @@
-// src/app/components/subscription-plans/subscription-plans.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SubscriptionService } from '../../services/subscription.service';
 import { SalonService } from '../../services/salon.service';
-import { AuthService } from '../../services/auth.service';
+
+const PLAN_ENUM_MAP: { [key: number]: string } = {
+  0: 'Free',
+  1: 'Trial',
+  2: 'Basic',
+  3: 'Pro',
+  4: 'Premium'
+};
+
+const PLAN_NAME_TO_VALUE: { [key: string]: number } = {
+  'Free': 0,
+  'Trial': 1,
+  'Basic': 2,
+  'Pro': 3,
+  'Premium': 4
+};
 
 @Component({
   selector: 'app-subscription-plans',
@@ -15,7 +29,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class SubscriptionPlansComponent implements OnInit {
   plans: any[] = [];
-  currentPlan: string = '';
+  currentPlan: string = 'Free'; // valeur par défaut
   selectedSalonId: string = '';
   loading = false;
   error = '';
@@ -24,7 +38,6 @@ export class SubscriptionPlansComponent implements OnInit {
   constructor(
     private subscriptionService: SubscriptionService,
     private salonService: SalonService,
-    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -33,18 +46,13 @@ export class SubscriptionPlansComponent implements OnInit {
 
   loadSalonAndPlans(): void {
     this.loading = true;
-    this.error = '';
-    this.success = '';
-
-    // Récupérer les salons du propriétaire
     this.salonService.getMySalons().subscribe({
       next: (salons) => {
         if (salons && salons.length > 0) {
-          // Prendre le premier salon (ou on peut laisser l'utilisateur choisir)
           this.selectedSalonId = salons[0].id;
           this.loadPlans();
         } else {
-          this.error = 'Vous n\'avez pas encore de salon. Créez un salon pour souscrire à un abonnement.';
+          this.error = 'Vous n\'avez pas encore de salon.';
           this.loading = false;
         }
       },
@@ -57,11 +65,12 @@ export class SubscriptionPlansComponent implements OnInit {
   }
 
   loadPlans(): void {
-    this.subscriptionService.getPlans().subscribe({
-      next: (plans) => {
-        this.plans = plans;
-        this.loadCurrentSubscription();
-      },
+     this.subscriptionService.getPlans().subscribe({
+    next: (plans) => {
+      console.log('Plans reçus :', plans);
+      this.plans = plans;
+      this.loadCurrentSubscription();
+    },
       error: (err) => {
         this.error = 'Erreur lors du chargement des plans';
         this.loading = false;
@@ -71,47 +80,72 @@ export class SubscriptionPlansComponent implements OnInit {
   }
 
   loadCurrentSubscription(): void {
+    if (!this.selectedSalonId) return;
     this.subscriptionService.getCurrentSubscription(this.selectedSalonId).subscribe({
-      next: (subscription) => {
-        if (subscription && subscription.plan) {
-          this.currentPlan = subscription.plan;
-        } else {
-          this.currentPlan = 'Free';
-        }
+      next: (sub) => {
+        this.currentPlan = sub?.planName || 'Free';
         this.loading = false;
       },
       error: (err) => {
-        // Si pas d'abonnement, on considère Free
-        this.currentPlan = 'Free';
+        if (err.status === 404) {
+          this.currentPlan = 'Free';
+        } else {
+          this.error = 'Erreur lors du chargement de l\'abonnement';
+          console.error(err);
+        }
         this.loading = false;
-        console.warn('Aucun abonnement trouvé, plan Free par défaut', err);
       }
     });
   }
 
+  private getPlanValue(planId: string | number): number {
+    if (typeof planId === 'number') {
+      return planId;
+    }
+    // si c'est une string, on utilise la map
+    return PLAN_NAME_TO_VALUE[planId] ?? -1;
+  }
+
+  isPlanUpgradeable(plan: any): boolean {
+    const planId = plan.plan || plan.planName;
+    if (!planId) return false;
+    const chosenValue = this.getPlanValue(planId);
+    const currentValue = this.getPlanValue(this.currentPlan);
+    return chosenValue > currentValue;
+  }
+
   selectPlan(plan: any): void {
-    if (plan.plan === this.currentPlan) {
-      this.error = 'Vous êtes déjà sur ce plan.';
+    const planId = plan.plan || plan.planName;
+    if (!planId) {
+      this.error = 'Plan invalide';
       return;
     }
 
+    // 🔒 Vérification du niveau (empêcher les downgrades)
+    const chosenValue = this.getPlanValue(planId);
+    const currentValue = this.getPlanValue(this.currentPlan);
+    if (chosenValue <= currentValue) {
+      this.error = '❌ Vous ne pouvez pas passer à un plan inférieur. Annulez d\'abord votre abonnement, puis choisissez un nouveau plan.';
+      return;
+    }
+
+    // Confirmation
     if (confirm(`Voulez-vous passer au plan ${plan.name} ?`)) {
       this.loading = true;
       this.error = '';
       this.success = '';
 
-      this.subscriptionService.upgradePlan(this.selectedSalonId, plan.plan).subscribe({
+      this.subscriptionService.upgradePlan(this.selectedSalonId, String(planId)).subscribe({
         next: () => {
           this.loading = false;
           this.success = `✅ Vous êtes maintenant sur le plan ${plan.name} !`;
-          this.currentPlan = plan.plan;
-          // Recharger les plans pour mettre à jour l'affichage
+          this.currentPlan = String(planId);
           this.loadPlans();
         },
         error: (err) => {
           this.loading = false;
-          this.error = err.error?.error || 'Erreur lors de la mise à niveau';
-          console.error(err);
+          console.error('❌ Erreur détaillée :', err.error);
+          this.error = err.error?.error || err.error?.title || 'Erreur lors de la mise à niveau';
         }
       });
     }
@@ -122,16 +156,12 @@ export class SubscriptionPlansComponent implements OnInit {
       this.error = 'Vous êtes déjà sur le plan gratuit.';
       return;
     }
-
-    if (confirm('Êtes-vous sûr de vouloir annuler votre abonnement ? Vous passerez au plan gratuit.')) {
+    if (confirm('Annuler votre abonnement ?')) {
       this.loading = true;
-      this.error = '';
-      this.success = '';
-
       this.subscriptionService.cancelSubscription(this.selectedSalonId).subscribe({
         next: () => {
           this.loading = false;
-          this.success = '✅ Abonnement annulé. Vous êtes passé au plan gratuit.';
+          this.success = '✅ Abonnement annulé. Retour au plan gratuit.';
           this.currentPlan = 'Free';
           this.loadPlans();
         },

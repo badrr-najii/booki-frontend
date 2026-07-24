@@ -43,7 +43,7 @@
           <input type="tel" [(ngModel)]="salon.phoneNumber" name="phoneNumber" placeholder="Ex: 0522123456">
         </div>
 
-        <!-- ✅ EMAIL (AJOUTER CE CHAMP) -->
+        <!-- Email -->
         <div class="form-group">
           <label>Email</label>
           <input type="email" [(ngModel)]="salon.email" name="email" placeholder="Ex: contact@salon.ma">
@@ -55,22 +55,28 @@
           <textarea [(ngModel)]="salon.description" name="description" rows="3" placeholder="Description de votre salon"></textarea>
         </div>
 
-        <!-- Logo URL -->
-        <div class="form-group">
-          <label>Logo URL</label>
-          <input type="url" [(ngModel)]="salon.logoUrl" name="logoUrl" placeholder="https://example.com/logo.png">
-        </div>
-
-        <!-- Latitude -->
-        <div class="form-group">
-          <label>Latitude</label>
-          <input type="number" [(ngModel)]="salon.latitude" name="latitude" placeholder="33.5899" step="0.0001">
-        </div>
-
-        <!-- Longitude -->
-        <div class="form-group">
-          <label>Longitude</label>
-          <input type="number" [(ngModel)]="salon.longitude" name="longitude" placeholder="-7.6201" step="0.0001">
+        <!-- Logo upload -->
+        <div class="form-group full-width">
+          <label>Logo du salon</label>
+          <div class="file-upload-wrapper">
+            <!-- ✅ إزالة التعليق من داخل الوسم -->
+            <input
+              type="file"
+              id="logoFile"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              class="file-input">
+            <label for="logoFile" class="file-label">
+              <span *ngIf="!selectedFile">📁 Choisir une image</span>
+              <span *ngIf="selectedFile">✅ {{ selectedFile.name }}</span>
+            </label>
+            <button type="button" *ngIf="selectedFile" class="btn-remove-image" (click)="removeImage()">✖</button>
+          </div>
+          <small>Formats acceptés : JPG, PNG, GIF, WEBP (max 5MB).</small>
+          <!-- Aperçu -->
+          <div *ngIf="imagePreview" class="image-preview">
+            <img [src]="imagePreview" alt="Aperçu du logo">
+          </div>
         </div>
       </div>
 

@@ -1,7 +1,16 @@
-<!-- src/app/components/subscription-plans/subscription-plans.component.html -->
 <div class="subscription-plans">
   <h2>📊 Choisissez votre plan</h2>
   <p class="subtitle">Des plans adaptés à tous les salons</p>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+  <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+  <div *ngIf="currentPlan !== 'Free'" class="cancel-section">
+    <button class="btn btn-danger" (click)="cancelSubscription()" [disabled]="loading">
+      ❌ Annuler l'abonnement
+    </button>
+    <p class="cancel-info">Vous passerez au plan gratuit à la fin de la période en cours.</p>
+  </div>
 
   <div class="plans-grid">
     <div *ngFor="let plan of plans" 
@@ -25,15 +34,16 @@
       </ul>
 
       <button class="btn" 
-              [class.btn-primary]="plan.plan !== currentPlan"
-              [class.btn-secondary]="plan.plan === currentPlan"
-              (click)="selectPlan(plan)"
-              [disabled]="loading || plan.plan === currentPlan">
-        {{ plan.plan === currentPlan ? 'Plan actuel' : 'Choisir' }}
-      </button>
+  [class.btn-primary]="plan.plan !== currentPlan"
+  [class.btn-secondary]="plan.plan === currentPlan"
+  (click)="selectPlan(plan)"
+  [disabled]="loading || plan.plan === currentPlan || !isPlanUpgradeable(plan)">
+  {{ plan.plan === currentPlan ? 'Plan actuel' : 'Choisir' }}
+</button>
     </div>
   </div>
 
+  <!-- Tableau comparatif -->
   <div class="plan-comparison">
     <h3>📋 Comparaison des plans</h3>
     <table>

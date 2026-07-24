@@ -1,8 +1,9 @@
 // src/app/components/notification/notification.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule,Router  } from '@angular/router';
 import { NotificationService } from '../../services/notification.service';
+import { AuthService } from '../../services/auth.service'; 
 
 @Component({
   selector: 'app-notification',
@@ -17,11 +18,18 @@ export class NotificationComponent implements OnInit {
   loading = false;
   showDropdown = false;
 
-  constructor(private notificationService: NotificationService) {}
+  constructor(
+    private notificationService: NotificationService, 
+    private authService: AuthService, 
+    public router: Router) {}
 
   ngOnInit(): void {
+
+    const token = this.authService.getToken();
+  if (token) {
     this.loadNotifications();
     this.loadUnreadCount();
+  }
   }
 
   loadNotifications(): void {

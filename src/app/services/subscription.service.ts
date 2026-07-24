@@ -28,8 +28,11 @@ export class SubscriptionService {
 
   // ⬆️ Mettre à niveau le plan
   upgradePlan(salonId: string, plan: string): Observable<any> {
-    return this.http.patch(`${this.API_URL}/subscriptions/salon/${salonId}/upgrade`, { plan });
-  }
+  // ✅ Utiliser "Plan" avec une majuscule pour correspondre au DTO backend
+  const body = { plan: plan.trim() };
+  console.log('📤 Upgrade request:', body);
+  return this.http.patch(`${this.API_URL}/subscriptions/salon/${salonId}/upgrade`, body);
+}
 
   // ❌ Annuler l'abonnement
   cancelSubscription(salonId: string): Observable<any> {
@@ -40,4 +43,6 @@ export class SubscriptionService {
   getLimits(salonId: string): Observable<any> {
     return this.http.get(`${this.API_URL}/subscriptions/salon/${salonId}/limits`);
   }
+
+  
 }

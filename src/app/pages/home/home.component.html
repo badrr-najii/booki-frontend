@@ -9,7 +9,6 @@
       <h1>Booki<span>.ma</span></h1>
       <p>Trouvez et réservez votre salon de coiffure préféré</p>
       <div class="hero-buttons">
-  <!-- ✅ SUPPRIMER fragment="salons" -->
   <button (click)="scrollToSalons()" class="btn btn-primary btn-lg">
     📅 Réserver maintenant
   </button>
@@ -66,36 +65,36 @@
 
     <!-- Salons Grid -->
     <div class="salons-grid" *ngIf="!loading && !error">
-      <div class="salon-card" *ngFor="let salon of salons">
-        <!-- Image -->
-        <div class="salon-image">
-          <img [src]="salon.imageUrl" [alt]="salon.name" loading="eager"
-            (error)="$event.target.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=300&fit=crop'">
-          <div class="salon-badge">
-            ⭐ {{ salon.rating || '4.5' }}
-          </div>
-          <div class="salon-status" *ngIf="salon.isActive === false">
-            Fermé
-          </div>
-        </div>
-
-        <!-- Info -->
-        <div class="salon-info">
-          <h3>{{ salon.name }}</h3>
-          <p class="salon-city">📍 {{ salon.city || 'Ville non spécifiée' }}</p>
-          <p class="salon-address">{{ salon.address || 'Adresse non spécifiée' }}</p>
-          <p class="salon-phone">📞 {{ salon.phoneNumber || 'Non renseigné' }}</p>
-          <div class="salon-footer">
-            <span class="salon-reviews">
-              {{ salon.reviewCount || 0 }} avis
-            </span>
-            <a [routerLink]="['/salon', salon.id]" class="btn btn-primary">
-              Voir le salon
-            </a>
-          </div>
-        </div>
+  <div class="salon-card" *ngFor="let salon of salons">
+    <!-- Image -->
+    <div class="salon-image">
+      <img [src]="salon.imageUrl" [alt]="salon.name" loading="eager"
+        (error)="$event.target.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=300&fit=crop'">
+      <div class="salon-badge">
+        ⭐ {{ salon.rating || '4.5' }}
+      </div>
+      <div class="salon-status" *ngIf="salon.isActive === false">
+        Fermé
       </div>
     </div>
+
+    <!-- Info -->
+    <div class="salon-info">
+      <h3>{{ salon.name }}</h3>
+      <p class="salon-city">📍 {{ salon.city || 'Ville non spécifiée' }}</p>
+      <p class="salon-address">{{ salon.address || 'Adresse non spécifiée' }}</p>
+      <p class="salon-phone">📞 {{ salon.phoneNumber || 'Non renseigné' }}</p>
+      <div class="salon-footer">
+        <span class="salon-reviews">
+          {{ salon.reviewCount || 0 }} avis
+        </span>
+        <a [routerLink]="['/salon', salon.id]" class="btn btn-primary">
+          Voir le salon
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
     <!-- Aucun salon -->
     <p *ngIf="salons.length === 0 && !loading && !error" class="text-center">

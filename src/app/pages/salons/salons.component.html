@@ -44,13 +44,12 @@
     
     <div class="salons-grid" *ngIf="filteredSalons.length > 0">
       <div class="salon-card" *ngFor="let salon of filteredSalons">
-        <div class="salon-image">
-          <img [src]="getSalonImage(salon)" [alt]="salon.name" (error)="$event.target.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=300&fit=crop'">
+        <div class="salon-image"> 
+          <img [src]="salon.imageUrl" [alt]="salon.name" (error)="$event.target.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&h=300&fit=crop'">
           <div class="salon-rating">⭐ {{ salon.rating || '4.5' }}</div>
         </div>
         <div class="salon-info">
           <h3>{{ salon.name }}</h3>
-          <!-- ✅ Remplacer 📍 par 📌 ou garder 📍 -->
           <p class="city">📍 {{ salon.city || 'Ville non spécifiée' }}</p>
           <p class="address">{{ salon.address || 'Adresse non spécifiée' }}</p>
           <p class="phone">📞 {{ salon.phoneNumber || 'Non renseigné' }}</p>

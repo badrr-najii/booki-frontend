@@ -8,21 +8,49 @@
     </a>
 
     <ul class="nav-links">
-      <!-- Accueil -->
+      <!-- ===== روابط مشتركة للجميع (Accueil + Salons) ===== -->
       <li>
         <a (click)="goToHome()" [class.active]="currentUrl === '/' || currentUrl === ''" style="cursor: pointer;">
           Accueil
         </a>
       </li>
+      <li>
+        <a routerLink="/salons" [class.active]="currentUrl === '/salons'">
+          Salons
+        </a>
+      </li>
 
-      <!-- ✅ Dashboard : Afficher SEULEMENT si Owner (0) ou Admin (1) -->
+      <!-- ===== روابط خاصة بـ Client (À propos + Contact) ===== -->
+      <!-- تظهر فقط إذا كان المستخدم Client (role = 2) أو غير مسجل -->
+      <li *ngIf="!isLoggedIn || userRole === 2">
+        <a routerLink="/about" [class.active]="currentUrl === '/about'">
+          À propos
+        </a>
+      </li>
+      <li *ngIf="!isLoggedIn || userRole === 2">
+        <a routerLink="/contact" [class.active]="currentUrl === '/contact'">
+          Contact
+        </a>
+      </li>
+
+      <!-- ===== روابط خاصة بـ Owner / Admin (Dashboard + Abonnement) ===== -->
       <li *ngIf="isLoggedIn && (userRole === 0 || userRole === 1)">
         <a routerLink="/dashboard" class="nav-link" [class.active]="currentUrl.startsWith('/dashboard')">
           📊 Dashboard
         </a>
       </li>
+      <li *ngIf="isLoggedIn && (userRole === 0 || userRole === 1)">
+        <a routerLink="/subscription" class="nav-link" [class.active]="currentUrl.startsWith('/subscription')">
+          📊 Abonnement
+        </a>
+      </li>
 
-      <!-- Connexion (déconnecté uniquement) -->
+      <!-- ===== Notifications (لجميع المستخدمين المسجلين) ===== -->
+      <li *ngIf="isLoggedIn && currentUrl !== '/notifications'" class="nav-item">
+        <app-notification></app-notification>
+      </li>
+
+      <!-- ===== Connexion / S'inscrire (فقط إذا كان غير مسجل) ===== -->
       <li *ngIf="!isLoggedIn">
         <a routerLink="/login" class="btn-login">Connexion</a>
       </li>
@@ -30,22 +58,12 @@
         <a routerLink="/register" class="btn-login-outline">S'inscrire</a>
       </li>
 
-      <!-- Utilisateur connecté -->
+      <!-- ===== Nom + Déconnexion (فقط إذا كان مسجلاً) ===== -->
       <li *ngIf="isLoggedIn" class="user-menu">
         <span class="user-name">👋 {{ userName }}</span>
         <a (click)="logout()" class="btn-login" style="cursor: pointer;">
           Déconnexion
         </a>
-      </li>
-
-      <!-- ✅ Notifications : tout le monde connecté -->
-      <li *ngIf="isLoggedIn" class="nav-item">
-        <app-notification></app-notification>
-      </li>
-
-      <!-- ✅ Abonnement : Owner ou Admin -->
-      <li *ngIf="isLoggedIn && (userRole === 0 || userRole === 1)">
-        <a routerLink="/subscription" class="nav-link">📊 Abonnement</a>
       </li>
     </ul>
   </div>
