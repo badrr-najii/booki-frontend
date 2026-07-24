@@ -3,11 +3,15 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { BaseChartDirective } from 'ng2-charts';
+import { Chart, registerables } from 'chart.js';
+
+Chart.register(...registerables);
 import { ChartConfiguration, ChartData, ChartType } from 'chart.js';
 import { BookingService } from '../../../services/booking.service';
 import { SalonService } from '../../../services/salon.service';
 import { ServiceService } from '../../../services/service.service';
 import { EmployeeService } from '../../../services/employee.service';
+
 
 @Component({
   selector: 'app-statistics',

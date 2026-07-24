@@ -273,17 +273,22 @@
 .salon-image {
   position: relative;
   width: 100%;
-  height: 220px;
-  background: #e2e8f0;
+  height: 150px;
+  background: #ffffff;   
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;   
+}
+.salon-image img {
+  width: auto;     
+  height: 100%;
+   max-width: 100%;
+  object-fit: contain;
+   transition: transform 0.4s;  
 }
 
-.salon-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s;
-}
 
 .salon-card:hover .salon-image img {
   transform: scale(1.05);

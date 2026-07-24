@@ -56,4 +56,13 @@ export class SalonService {
   getSalonBySlug(slug: string): Observable<any> {
     return this.http.get(`${this.API_URL}/salons/slug/${slug}`);
   }
+
+   createSalonWithImage(formData: FormData): Observable<any> {
+    console.log('📤 Appel createSalonWithImage');
+  const token = this.authService.getToken();
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${token}`
+  });
+  return this.http.post(`${this.API_URL}/salons/with-image`, formData, { headers });
+}
 }

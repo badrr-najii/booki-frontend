@@ -8,6 +8,9 @@ import { AuthService } from '../services/auth.service';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const token = authService.getToken();
+
+    console.log('🔑 Interceptor - Token:', token ? 'PRÉSENT' : 'ABSENT');
+
   
   if (token) {
     const cloned = req.clone({
